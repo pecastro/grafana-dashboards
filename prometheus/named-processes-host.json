@@ -923,7 +923,7 @@
         "type": "prometheus",
         "uid": "$datasource"
       },
-      "description": "Processes per group by state. Waiting/Other/Zombie are usually 0; any Zombie series is an incident signal (parent not reaping).",
+      "description": "Threads per group by state (the exporter's states metric counts threads, not processes). Waiting/Other/Zombie are usually 0; any Zombie series is an incident signal (parent not reaping).",
       "fieldConfig": {
         "defaults": {
           "color": {
