@@ -2096,7 +2096,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"context_full\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"context_full\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "context_full",
           "range": true,
           "refId": "A"
@@ -2163,7 +2163,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"invalid_batch\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"invalid_batch\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "invalid_batch",
           "range": true,
           "refId": "A"
@@ -2230,7 +2230,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"compute_error\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"compute_error\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "compute_error",
           "range": true,
           "refId": "A"
@@ -2297,7 +2297,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"prompt_too_large\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"prompt_too_large\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "prompt_too_large",
           "range": true,
           "refId": "A"
@@ -2364,7 +2364,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"state_restore\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"state_restore\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "state_restore",
           "range": true,
           "refId": "A"
@@ -2431,7 +2431,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"other\"}[$__range]))",
+          "expr": "sum(increase(llamacpp:errors_total{type=\"other\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "other",
           "range": true,
           "refId": "A"
@@ -2527,7 +2527,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "increase(llamacpp:errors_total[5m])",
+          "expr": "increase(llamacpp:errors_total[5m]) or on() (llamacpp:requests_processing * 0)",
           "legendFormat": "{{type}}",
           "range": true,
           "refId": "A"
@@ -2570,6 +2570,6 @@
   "timezone": "browser",
   "title": "llama.cpp Monitoring",
   "uid": "llamacpp-monitoring",
-  "version": 4,
+  "version": 5,
   "weekStart": ""
 }
