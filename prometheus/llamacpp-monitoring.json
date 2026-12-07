@@ -2043,7 +2043,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"context_full\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"context_full\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2096,7 +2096,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"context_full\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"context_full\"}",
           "legendFormat": "context_full",
           "range": true,
           "refId": "A"
@@ -2110,7 +2110,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"invalid_batch\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"invalid_batch\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2163,7 +2163,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"invalid_batch\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"invalid_batch\"}",
           "legendFormat": "invalid_batch",
           "range": true,
           "refId": "A"
@@ -2177,7 +2177,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"compute_error\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"compute_error\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2230,7 +2230,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"compute_error\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"compute_error\"}",
           "legendFormat": "compute_error",
           "range": true,
           "refId": "A"
@@ -2244,7 +2244,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"prompt_too_large\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"prompt_too_large\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2297,7 +2297,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"prompt_too_large\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"prompt_too_large\"}",
           "legendFormat": "prompt_too_large",
           "range": true,
           "refId": "A"
@@ -2311,7 +2311,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"state_restore\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"state_restore\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2364,7 +2364,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"state_restore\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"state_restore\"}",
           "legendFormat": "state_restore",
           "range": true,
           "refId": "A"
@@ -2378,7 +2378,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "llamacpp:errors_total{type=\"other\"} over the selected range",
+      "description": "llamacpp:errors_total{type=\"other\"} - total events since server restart",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2431,7 +2431,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(increase(llamacpp:errors_total{type=\"other\"}[$__range])) or on() (llamacpp:requests_processing * 0)",
+          "expr": "llamacpp:errors_total{type=\"other\"}",
           "legendFormat": "other",
           "range": true,
           "refId": "A"
@@ -2527,7 +2527,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "increase(llamacpp:errors_total[5m]) or on() (llamacpp:requests_processing * 0)",
+          "expr": "increase(llamacpp:errors_total[5m])",
           "legendFormat": "{{type}}",
           "range": true,
           "refId": "A"
@@ -2541,7 +2541,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "resets(llamacpp:errors_total[1m]) with step rendering: exact 0/1 pulse per event, no window extrapolation. Comparison variant of the increase-based panel above.",
+      "description": "Exact event pulses: 5m counter difference, no extrapolation, min resolution 180s. Built as a diff because the Thanos 0.39.2 query frontend rejects increases().",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2623,13 +2623,14 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "resets(llamacpp:errors_total[1m]) or on() (llamacpp:requests_processing * 0)",
+          "expr": "clamp_min(llamacpp:errors_total - llamacpp:errors_total offset 5m, 0)",
+          "interval": "3m",
           "legendFormat": "{{type}}",
           "range": true,
           "refId": "A"
         }
       ],
-      "title": "Error Events (resets)",
+      "title": "Error Events (exact)",
       "type": "timeseries"
     }
   ],
@@ -2666,6 +2667,6 @@
   "timezone": "browser",
   "title": "llama.cpp Monitoring",
   "uid": "llamacpp-monitoring",
-  "version": 6,
+  "version": 7,
   "weekStart": ""
 }
