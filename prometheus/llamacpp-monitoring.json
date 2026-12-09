@@ -2445,7 +2445,7 @@
         "type": "prometheus",
         "uid": "${datasource}"
       },
-      "description": "Exact event pulses: 5m counter difference, no extrapolation, min resolution 180s. Built as a diff because the Thanos 0.39.2 query frontend rejects increases().",
+      "description": "Exact event pulses: 1m counter difference, no extrapolation, min resolution 30s. Built as a diff because the Thanos 0.39.2 query frontend rejects increases().",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2528,7 +2528,7 @@
           },
           "editorMode": "code",
           "expr": "clamp_min(llamacpp:errors_total - llamacpp:errors_total offset 1m, 0)",
-          "interval": "3m",
+          "interval": "30s",
           "legendFormat": "{{type}}",
           "range": true,
           "refId": "A"
